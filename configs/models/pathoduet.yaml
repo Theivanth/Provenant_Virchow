@@ -1,0 +1,11 @@
+model_id: pathoduet
+model_name: PathoDuet
+role: pathology-representation-learning
+architecture: pathoduet
+source: null
+revision: null
+pretrained: true
+checkpoint: null
+feature_extraction: {}
+downstream: {}
+

@@ -1,0 +1,11 @@
+dataset_id: txl-pbc
+dataset_name: TXL-PBC
+version: "1"
+task: object-detection
+source: "https://ndownloader.figshare.com/files/55458752"
+doi: "10.6084/m9.figshare.27073186.v8"
+license: "CC BY 4.0"
+classes: [WBC, RBC, Platelets]
+split_manifest: null
+preprocessing: {}
+

@@ -1,0 +1,11 @@
+experiment_name: baseline
+dataset: txl-pbc
+model: yolov8n
+seed: 42
+training: {}
+evaluation: {}
+device: cpu
+outputs: {}
+artifacts:
+  upload: false
+

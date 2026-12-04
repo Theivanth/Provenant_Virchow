@@ -1,0 +1,11 @@
+model_id: yolov8n
+model_name: YOLOv8n
+role: existing-task-baseline
+architecture: yolov8n
+source: "ultralytics"
+revision: "8.4.198"
+pretrained: false
+checkpoint: null
+feature_extraction: {}
+downstream: {}
+

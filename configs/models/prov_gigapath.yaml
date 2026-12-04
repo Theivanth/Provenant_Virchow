@@ -1,0 +1,11 @@
+model_id: prov-gigapath
+model_name: Prov-GigaPath
+role: tile-and-whole-slide-representation
+architecture: prov-gigapath
+source: null
+revision: null
+pretrained: true
+checkpoint: null
+feature_extraction: {}
+downstream: {}
+

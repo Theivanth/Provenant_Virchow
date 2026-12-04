@@ -1,0 +1,10 @@
+dataset_id: raabin-wbc
+dataset_name: Raabin-WBC
+version: "1"
+task: five-class-classification
+source: "https://www.raabindata.com/free-data/"
+license_note: "Official page does not state a dataset-specific license; verify reuse rights."
+classes: [basophil, eosinophil, lymphocyte, monocyte, neutrophil]
+split_manifest: null
+preprocessing: {}
+

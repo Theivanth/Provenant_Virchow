@@ -1,0 +1,11 @@
+model_id: clam
+model_name: CLAM
+role: weakly-supervised-mil-aggregator
+architecture: clam
+source: null
+revision: null
+pretrained: false
+checkpoint: null
+feature_extraction: {}
+downstream: {}
+

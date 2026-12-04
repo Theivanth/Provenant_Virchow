@@ -1,0 +1,6 @@
+environment: kaggle
+gpu_required: true
+enable_internet: true
+enable_gpu: true
+output_directory: /kaggle/working/experiments
+

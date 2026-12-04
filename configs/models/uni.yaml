@@ -1,0 +1,11 @@
+model_id: uni
+model_name: UNI
+role: pathology-foundation-encoder
+architecture: uni
+source: null
+revision: null
+pretrained: true
+checkpoint: null
+feature_extraction: {}
+downstream: {}
+

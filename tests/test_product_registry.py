@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from provenant_virchow.config.loader import load_yaml
 from provenant_virchow.deployment import (
     build_inference_response,
     validate_inference_request,
@@ -11,6 +12,8 @@ from provenant_virchow.licensing import (
     validate_license_registry,
 )
 from provenant_virchow.model_registry import (
+    register_model_version,
+    validate_model_registry_index,
     validate_model_registry_record,
     validate_production_promotion,
 )
@@ -57,6 +60,27 @@ class ProductRegistryTests(unittest.TestCase):
             / "virchow-template.yaml"
         )
         self.assertEqual(record["status"], "research")
+
+    def test_registered_model_versions_are_immutable(self) -> None:
+        record = load_yaml(
+            PROJECT_ROOT
+            / "model_registry"
+            / "records"
+            / "virchow"
+            / "0.0.0.yaml"
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            saved = register_model_version(root, record)
+            self.assertTrue(saved.is_file())
+            with self.assertRaises(FileExistsError):
+                register_model_version(root, record)
+
+    def test_registry_index_points_to_valid_record(self) -> None:
+        records = validate_model_registry_index(
+            PROJECT_ROOT / "model_registry" / "index.yaml"
+        )
+        self.assertEqual(len(records), 1)
 
     def test_production_promotion_requires_every_approval(self) -> None:
         record = {

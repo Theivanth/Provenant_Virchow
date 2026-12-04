@@ -8,6 +8,7 @@ components: {}
 datasets: []
 training:
   experiment_ids: []
+  configurations: []
   hyperparameters: {}
   seeds: [42, 123, 2026, 7, 21]
   split_definitions: []

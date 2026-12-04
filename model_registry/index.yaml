@@ -1,0 +1,7 @@
+registry_version: "1"
+models:
+  - model_id: virchow
+    model_name: Virchow
+    model_version: "0.0.0"
+    status: research
+    record: records/virchow/0.0.0.yaml

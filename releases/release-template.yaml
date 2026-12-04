@@ -1,0 +1,35 @@
+schema_version: "1"
+release_id: virchow-0.0.0
+model_id: virchow
+model_version: "0.0.0"
+status: approval_pending
+created_at: "pending"
+artifacts:
+  checkpoint: null
+  checkpoint_sha256: null
+  package: null
+  package_sha256: null
+provenance:
+  experiment_ids: []
+  dataset_versions: []
+  split_manifest_sha256: null
+  code_commit: null
+  dependency_lock: null
+  environment: {}
+  pretrained_dependencies: []
+licensing:
+  registry_version: "1"
+  asset_ids: []
+  unresolved_issues: []
+technical_validation:
+  status: pending
+  report: null
+  evidence: []
+commercial_validation:
+  status: pending
+  report: null
+  evidence: []
+deployment:
+  compatible: false
+  hardware_requirements: {}
+  configuration: null

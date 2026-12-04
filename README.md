@@ -52,3 +52,10 @@ python -m unittest discover -s tests -v
 All experiments will use the prescribed seed protocol: `42, 123, 2026, 7, 21`.
 Seeds must be explicit; no new seed will be generated silently.
 
+## Product direction
+
+Virchow is the final model and product identity. The platform remains a research
+system until a final model is selected, validated, licensed, approved, packaged,
+and released. See [the product vision](docs/product_vision.md), [model lifecycle](docs/model_lifecycle.md),
+and [commercial readiness](docs/commercial_readiness.md).
+

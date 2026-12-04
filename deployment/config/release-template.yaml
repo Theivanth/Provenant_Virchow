@@ -1,0 +1,8 @@
+model_id: virchow
+model_version: null
+release_id: null
+checkpoint: null
+device: cpu
+endpoint_prefix: /v1
+health_path: /health
+readiness_path: /ready

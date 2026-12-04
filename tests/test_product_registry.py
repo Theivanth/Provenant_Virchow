@@ -1,0 +1,80 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from provenant_virchow.deployment import (
+    build_inference_response,
+    validate_inference_request,
+)
+from provenant_virchow.licensing import validate_license_registry
+from provenant_virchow.model_registry import (
+    validate_model_registry_record,
+    validate_production_promotion,
+)
+from provenant_virchow.releases import (
+    validate_release_approval_gate,
+    validate_release_manifest,
+)
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+class ProductRegistryTests(unittest.TestCase):
+    def test_licensing_registry_validates(self) -> None:
+        registry = validate_license_registry(
+            PROJECT_ROOT / "licensing" / "registry.yaml"
+        )
+        self.assertGreaterEqual(len(registry["assets"]), 1)
+
+    def test_model_template_validates(self) -> None:
+        record = validate_model_registry_record(
+            PROJECT_ROOT
+            / "model_registry"
+            / "models"
+            / "virchow-template.yaml"
+        )
+        self.assertEqual(record["status"], "research")
+
+    def test_production_promotion_requires_every_approval(self) -> None:
+        record = {
+            "status": "approved",
+            "approval": {
+                "technical_validation": "approved",
+                "licensing_review": "approved",
+                "commercial_use_approval": "approved",
+                "deployment_approval": "pending",
+            },
+        }
+        with self.assertRaises(ValueError):
+            validate_production_promotion(record)
+
+    def test_release_template_validates(self) -> None:
+        manifest = validate_release_manifest(
+            PROJECT_ROOT / "releases" / "release-template.yaml"
+        )
+        self.assertIsInstance(manifest, dict)
+
+    def test_release_gate_rejects_unresolved_license(self) -> None:
+        manifest = {
+            "licensing": {"unresolved_issues": ["asset-license"]},
+            "technical_validation": {"status": "approved"},
+            "commercial_validation": {"status": "approved"},
+            "deployment": {"compatible": True},
+        }
+        with self.assertRaises(ValueError):
+            validate_release_approval_gate(manifest)
+
+    def test_inference_request_and_response_contract(self) -> None:
+        payload = validate_inference_request({"inputs": [{"image": "base64"}]})
+        response = build_inference_response(
+            model_id="virchow",
+            model_version="1.0.0",
+            predictions=[{"class": "example"}],
+        )
+        self.assertEqual(payload["inputs"][0]["image"], "base64")
+        self.assertEqual(response["model_version"], "1.0.0")
+
+
+if __name__ == "__main__":
+    unittest.main()

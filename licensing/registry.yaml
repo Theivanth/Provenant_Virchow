@@ -1,0 +1,35 @@
+registry_version: "1"
+assets:
+  - asset_id: dataset-txl-pbc
+    asset_name: TXL-PBC
+    asset_category: dataset
+    source_url: "https://ndownloader.figshare.com/files/55458752"
+    owner: "Dataset authors"
+    version: "1"
+    licence_name: Creative Commons Attribution 4.0 International
+    licence_identifier: CC-BY-4.0
+    licence_document: "https://creativecommons.org/licenses/by/4.0/"
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Required; cite the dataset DOI 10.6084/m9.figshare.27073186.v8"
+    evidence: []
+    date_checked: "2026-12-04"
+    review_status: not_reviewed
+    notes: "Initial metadata only. Verify the exact data, weight, and derivative terms before commercial use."
+  - asset_id: model-yolov8n
+    asset_name: Ultralytics YOLOv8n
+    asset_category: pretrained-model
+    source_url: "https://github.com/ultralytics/ultralytics"
+    owner: Ultralytics
+    version: "8.4.198"
+    licence_name: unknown
+    licence_identifier: null
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Not yet verified"
+    evidence: []
+    date_checked: "2026-12-04"
+    review_status: not_reviewed
+    notes: "Code and pretrained weights require separate licence review."

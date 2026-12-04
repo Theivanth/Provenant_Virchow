@@ -42,10 +42,30 @@ licensing:
   evidence:
     - licensing/conflicts.yaml
 approval:
-  technical_validation: pending
-  licensing_review: pending
-  commercial_use_approval: pending
-  deployment_approval: pending
+  technical_validation:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+  licensing_review:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+  commercial_use_approval:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+  deployment_approval:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
 deployment:
   compatible: false
   hardware_requirements: {}

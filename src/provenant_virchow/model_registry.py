@@ -6,6 +6,10 @@ from typing import Any
 
 import yaml
 
+from provenant_virchow.approvals import (
+    APPROVAL_STATUSES,
+    validate_approval_record,
+)
 from provenant_virchow.config.loader import load_yaml
 
 
@@ -25,7 +29,6 @@ APPROVAL_FIELDS = {
     "commercial_use_approval",
     "deployment_approval",
 }
-APPROVAL_STATUSES = {"pending", "approved", "rejected"}
 MODEL_ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9._-]*")
 MODEL_VERSION_PATTERN = re.compile(r"\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?")
 SHA256_PATTERN = re.compile(r"[a-fA-F0-9]{64}")
@@ -107,10 +110,10 @@ def _validate_model_registry_record(record: dict[str, Any]) -> dict[str, Any]:
             f"Model approval record missing fields: {sorted(missing_approvals)}"
         )
     for field in APPROVAL_FIELDS:
-        if approval[field] not in APPROVAL_STATUSES:
-            raise ValueError(
-                f"Invalid approval status for {field}: {approval[field]}"
-            )
+        if not isinstance(approval[field], dict):
+            raise ValueError(f"Approval record for {field} must be a mapping.")
+        status = approval[field].get("status")
+        validate_approval_record(approval[field], status, field)
     for checkpoint in record["checkpoints"]:
         if not {"path", "sha256"} <= checkpoint.keys():
             raise ValueError("Each checkpoint requires path and sha256 fields.")
@@ -220,7 +223,12 @@ def validate_production_promotion(record: dict[str, Any]) -> None:
     if record["status"] not in {"approved", "production"}:
         raise ValueError("Production promotion requires an approved model.")
     approval = record["approval"]
-    rejected = [field for field in APPROVAL_FIELDS if approval[field] != "approved"]
+    rejected = [
+        field
+        for field in APPROVAL_FIELDS
+        if not isinstance(approval.get(field), dict)
+        or approval[field].get("status") != "approved"
+    ]
     if rejected:
         raise ValueError(
             "Production promotion missing approvals: " + ", ".join(rejected)

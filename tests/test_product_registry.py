@@ -5,6 +5,12 @@ from pathlib import Path
 
 import yaml
 
+from provenant_virchow.approvals import (
+    COMMERCIAL_CHECKS,
+    TECHNICAL_CHECKS,
+    validate_commercial_review,
+    validate_technical_review,
+)
 from provenant_virchow.config.loader import load_yaml
 from provenant_virchow.deployment import (
     build_inference_response,
@@ -92,14 +98,36 @@ class ProductRegistryTests(unittest.TestCase):
         record = {
             "status": "approved",
             "approval": {
-                "technical_validation": "approved",
-                "licensing_review": "approved",
-                "commercial_use_approval": "approved",
-                "deployment_approval": "pending",
+                "technical_validation": self._approval("approved"),
+                "licensing_review": self._approval("approved"),
+                "commercial_use_approval": self._approval("approved"),
+                "deployment_approval": self._approval("pending"),
             },
         }
         with self.assertRaises(ValueError):
             validate_production_promotion(record)
+
+    def test_technical_review_requires_all_checks_and_reviewer_evidence(self) -> None:
+        review = {
+            "status": "approved",
+            "checks": {name: True for name in TECHNICAL_CHECKS},
+            "approval": self._approval("approved"),
+        }
+        validate_technical_review(review)
+        review["checks"]["performance"] = False
+        with self.assertRaisesRegex(ValueError, "checks incomplete"):
+            validate_technical_review(review)
+
+    def test_commercial_review_requires_manual_evidence(self) -> None:
+        review = {
+            "status": "approved",
+            "checks": {name: True for name in COMMERCIAL_CHECKS},
+            "approval": self._approval("approved"),
+        }
+        validate_commercial_review(review)
+        review["approval"]["evidence"] = []
+        with self.assertRaisesRegex(ValueError, "evidence"):
+            validate_commercial_review(review)
 
     def test_release_template_validates(self) -> None:
         manifest = validate_release_manifest(
@@ -194,20 +222,24 @@ class ProductRegistryTests(unittest.TestCase):
             "licensing": {"asset_ids": ["dataset"], "unresolved_issues": []},
             "technical_validation": {
                 "status": "approved",
+                "checks": {name: True for name in TECHNICAL_CHECKS},
                 "approval": {
                     "status": "approved",
                     "reviewer": "reviewer",
                     "date": "2026-12-04",
                     "evidence": ["report"],
+                    "notes": "reviewed",
                 },
             },
             "commercial_validation": {
                 "status": "approved",
+                "checks": {name: True for name in COMMERCIAL_CHECKS},
                 "approval": {
                     "status": "approved",
                     "reviewer": "reviewer",
                     "date": "2026-12-04",
                     "evidence": ["review"],
+                    "notes": "reviewed",
                 },
             },
             "deployment": {
@@ -217,6 +249,7 @@ class ProductRegistryTests(unittest.TestCase):
                     "reviewer": "reviewer",
                     "date": "2026-12-04",
                     "evidence": ["deployment-check"],
+                    "notes": "reviewed",
                 },
             },
             "artifacts": {"checkpoint": {"path": "model.pt", "sha256": "a" * 64}},
@@ -225,6 +258,24 @@ class ProductRegistryTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(ValueError, "experiment manifest"):
             validate_release_approval_gate(approved)
+
+    @staticmethod
+    def _approval(status: str) -> dict[str, object]:
+        if status == "pending":
+            return {
+                "status": status,
+                "reviewer": None,
+                "date": None,
+                "evidence": [],
+                "notes": None,
+            }
+        return {
+            "status": status,
+            "reviewer": "project-owner",
+            "date": "2026-12-04",
+            "evidence": ["review-record"],
+            "notes": "Review documented.",
+        }
 
     def test_inference_request_and_response_contract(self) -> None:
         payload = validate_inference_request({"inputs": [{"image": "base64"}]})

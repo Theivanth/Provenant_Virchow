@@ -7,6 +7,11 @@ from typing import Any
 
 import yaml
 
+from provenant_virchow.approvals import (
+    validate_commercial_review,
+    validate_deployment_approval,
+    validate_technical_review,
+)
 from provenant_virchow.config.loader import load_yaml
 from provenant_virchow.model_registry import validate_model_registry_record
 from provenant_virchow.reproducibility.hashing import sha256_file
@@ -196,6 +201,9 @@ def _validate_release_manifest(
         raise ValueError("Release evaluation metrics must be a mapping.")
     if not isinstance(evaluation.get("reports"), list):
         raise ValueError("Release evaluation reports must be a list.")
+    validate_technical_review(manifest["technical_validation"])
+    validate_commercial_review(manifest["commercial_validation"])
+    validate_deployment_approval(manifest["deployment"])
 
     if manifest["status"] in {"approved", "production"}:
         validate_release_approval_gate(manifest)
@@ -218,16 +226,19 @@ def validate_release_approval_gate(manifest: dict[str, Any]) -> None:
     if not manifest["licensing"].get("asset_ids"):
         raise ValueError("Release must identify all reviewed licensing assets.")
 
-    for section in ("technical_validation", "commercial_validation"):
-        validation = manifest[section]
-        if validation.get("status") != "approved":
-            raise ValueError(f"{section.replace('_', ' ').title()} approval is required.")
-        _validate_approval_record(validation.get("approval"), section)
+    if manifest["technical_validation"].get("status") != "approved":
+        raise ValueError("Technical validation approval is required.")
+    validate_technical_review(manifest["technical_validation"])
+    if manifest["commercial_validation"].get("status") != "approved":
+        raise ValueError("Commercial validation approval is required.")
+    validate_commercial_review(manifest["commercial_validation"])
 
     deployment = manifest["deployment"]
     if not deployment.get("compatible"):
         raise ValueError("Deployment compatibility must be approved.")
-    _validate_approval_record(deployment.get("approval"), "deployment approval")
+    if deployment.get("approval", {}).get("status") != "approved":
+        raise ValueError("Deployment approval is required.")
+    validate_deployment_approval(deployment)
 
     artifacts = manifest["artifacts"]
     if not artifacts.get("checkpoint"):
@@ -251,16 +262,6 @@ def validate_release_approval_gate(manifest: dict[str, Any]) -> None:
         raise ValueError("Evaluation metrics are required for release.")
     if not manifest.get("evaluation", {}).get("reports"):
         raise ValueError("Evaluation reports are required for release.")
-
-
-def _validate_approval_record(approval: Any, description: str) -> None:
-    required = {"status", "reviewer", "date", "evidence"}
-    if not isinstance(approval, dict) or not required <= approval.keys():
-        raise ValueError(f"{description} must record status, reviewer, date, and evidence.")
-    if approval["status"] != "approved":
-        raise ValueError(f"{description} approval status must be approved.")
-    if not approval["reviewer"] or not approval["date"] or not approval["evidence"]:
-        raise ValueError(f"{description} approval requires reviewer, date, and evidence.")
 
 
 def evaluation_metrics_exist(manifest: dict[str, Any]) -> bool:

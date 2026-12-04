@@ -27,6 +27,15 @@ technical_validation:
   status: pending
   report: null
   evidence: []
+  checks:
+    reproducibility: false
+    performance: false
+    generalisation_robustness: false
+    data_split_integrity: false
+    inference_performance: false
+    deployment_compatibility: false
+    security_operational_readiness: false
+    limitations_documented: false
   approval:
     status: pending
     reviewer: null
@@ -37,6 +46,15 @@ commercial_validation:
   status: pending
   report: null
   evidence: []
+  checks:
+    third_party_licensing: false
+    dataset_commercial_permissions: false
+    pretrained_weight_permissions: false
+    redistribution_hosting_rights: false
+    attribution_obligations: false
+    required_agreements: false
+    regulatory_applicability_review: false
+    intended_use_review: false
   approval:
     status: pending
     reviewer: null

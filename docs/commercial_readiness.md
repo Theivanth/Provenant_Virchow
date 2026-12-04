@@ -26,3 +26,13 @@ Every model and release record has separate approval fields for:
 Each approval must identify reviewer, date, evidence, and notes. Missing evidence
 leaves the release gated. This repository does not infer legal clearance,
 regulatory compliance, or clinical validation.
+
+The machine-enforced technical and commercial checklists are stored with each
+release's validation record. Every applicable check must be explicitly true
+before its review can be approved. A reviewer must record an identity, ISO date,
+and evidence reference for every approved or rejected decision. Deployment
+compatibility and deployment approval are recorded separately.
+
+Approving the commercial checklist is a manual project-owner decision backed by
+evidence; the software does not decide whether a licence or regulation permits
+an intended use.

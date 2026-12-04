@@ -32,6 +32,8 @@ def run_kaggle_experiment(
     config_path = Path(experiment_config_path)
     config = load_yaml(config_path)
     validate_experiment_config(config)
+    if str(config["dataset"]) not in SUPPORTED_INTEGRATIONS:
+        raise ValueError(f"Unknown frozen dataset: {config['dataset']}")
 
     experiment_id = generate_experiment_id(
         str(config["dataset"]),
@@ -65,6 +67,13 @@ def run_kaggle_experiment(
         model_provenance={"model_id": config["model"], "checkpoint": None},
         output_directory=output_directory,
         repository_root=repository_root,
+        dependency_lock_path=Path(__file__).resolve().parents[3] / "requirements-lock.txt",
+        dataset_config_path=(
+            Path(__file__).resolve().parents[3]
+            / "configs"
+            / "datasets"
+            / f"{str(config['dataset']).replace('-', '_')}.yaml"
+        ),
     )
 
     log_lines = [
@@ -74,8 +83,6 @@ def run_kaggle_experiment(
         f"model={config['model']}",
         f"selected_device={device}",
     ]
-    if str(config["dataset"]) not in SUPPORTED_INTEGRATIONS:
-        raise ValueError(f"Unknown frozen dataset: {config['dataset']}")
     if dry_run:
         log_lines.append("status=dry-run-ready-for-stage-5-pipeline-integration")
     else:

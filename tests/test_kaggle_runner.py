@@ -63,3 +63,4 @@ artifacts:
                     repository_root=root,
                     dry_run=True,
                 )
+            self.assertFalse((root / "experiments").exists())

@@ -6,30 +6,50 @@ status: approval_pending
 created_at: "pending"
 artifacts:
   checkpoint: null
-  checkpoint_sha256: null
   package: null
-  package_sha256: null
 provenance:
-  experiment_ids: []
-  dataset_versions: []
-  split_manifest_sha256: null
+  experiments: []
+  datasets: []
+  splits: []
   code_commit: null
   dependency_lock: null
+  model_registry_record: null
   environment: {}
   pretrained_dependencies: []
 licensing:
   registry_version: "1"
   asset_ids: []
   unresolved_issues: []
+evaluation:
+  metrics: {}
+  reports: []
 technical_validation:
   status: pending
   report: null
   evidence: []
+  approval:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
 commercial_validation:
   status: pending
   report: null
   evidence: []
+  approval:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
 deployment:
   compatible: false
   hardware_requirements: {}
   configuration: null
+  approval:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null

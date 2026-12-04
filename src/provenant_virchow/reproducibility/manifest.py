@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -73,15 +74,38 @@ def generate_reproducibility_manifest(
     model_provenance: dict[str, Any] | None,
     output_directory: str | Path,
     repository_root: str | Path,
+    dependency_lock_path: str | Path | None = None,
+    dataset_config_path: str | Path | None = None,
 ) -> dict[str, Any]:
     config_path = Path(experiment_config_path)
+    dependency_lock = None
+    if dependency_lock_path is not None:
+        lock_path = Path(dependency_lock_path)
+        if not lock_path.is_file():
+            raise FileNotFoundError(f"Dependency lock not found: {lock_path}")
+        dependency_lock = {
+            "path": str(lock_path),
+            "sha256": sha256_file(lock_path),
+        }
+    dataset_config = None
+    if dataset_config_path is not None:
+        dataset_path = Path(dataset_config_path)
+        if not dataset_path.is_file():
+            raise FileNotFoundError(f"Dataset configuration not found: {dataset_path}")
+        dataset_config = {
+            "path": str(dataset_path),
+            "sha256": sha256_file(dataset_path),
+        }
     manifest: dict[str, Any] = {
+        "schema_version": "2",
         "experiment_id": experiment_id,
+        "created_at": datetime.now(timezone.utc).isoformat(),
         "configuration": {
             "path": str(config_path),
             "sha256": sha256_file(config_path),
         },
         "dataset_revision": dataset_revision,
+        "dataset_config": dataset_config,
         "split_manifest": (
             {
                 "path": str(split_manifest_path),
@@ -91,8 +115,14 @@ def generate_reproducibility_manifest(
             else None
         ),
         "model_checkpoint": model_provenance,
+        "pretrained_dependencies": (
+            model_provenance.get("pretrained_dependencies", [])
+            if isinstance(model_provenance, dict)
+            else []
+        ),
         "code_revision": get_git_provenance(repository_root),
         "environment": collect_environment(),
+        "dependency_lock": dependency_lock,
         "outputs": str(output_directory),
     }
     output_path = Path(output_directory) / "reproducibility_manifest.json"

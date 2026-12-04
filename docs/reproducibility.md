@@ -12,6 +12,13 @@ Shared Stage 2 utilities are under `src/provenant_virchow/`:
 - SHA-256 hashing: `reproducibility/hashing.py`
 - Environment and Git provenance: `reproducibility/environment.py`, `reproducibility/manifest.py`
 
+Generated experiment manifests use schema version 2 and include hashes for the
+experiment configuration, dataset configuration, and dependency lock when
+provided, alongside split/checkpoint references, Git revision, and environment.
+Release manifests reference these files by relative path and verify their
+SHA-256 hashes. Release records are immutable and can be validated through
+`python scripts/validate_release_registry.py`.
+
 Run focused tests with:
 
 ```powershell

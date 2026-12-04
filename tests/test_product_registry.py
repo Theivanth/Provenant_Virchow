@@ -1,6 +1,9 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
+
+import yaml
 
 from provenant_virchow.config.loader import load_yaml
 from provenant_virchow.deployment import (
@@ -18,9 +21,12 @@ from provenant_virchow.model_registry import (
     validate_production_promotion,
 )
 from provenant_virchow.releases import (
+    register_release,
     validate_release_approval_gate,
+    validate_release_index,
     validate_release_manifest,
 )
+from provenant_virchow.reproducibility.hashing import sha256_file
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +107,78 @@ class ProductRegistryTests(unittest.TestCase):
         )
         self.assertIsInstance(manifest, dict)
 
+    def test_release_registry_is_append_only(self) -> None:
+        manifest = load_yaml(
+            PROJECT_ROOT / "releases" / "release-template.yaml"
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            saved = register_release(root, manifest)
+            self.assertTrue(saved.is_file())
+            self.assertEqual(len(validate_release_index(root / "index.yaml")), 1)
+            with self.assertRaises(FileExistsError):
+                register_release(root, manifest)
+
+    def test_release_checkpoint_hash_is_verified(self) -> None:
+        manifest = load_yaml(
+            PROJECT_ROOT / "releases" / "release-template.yaml"
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "checkpoint.bin").write_bytes(b"checkpoint")
+            manifest["artifacts"]["checkpoint"] = {
+                "path": "checkpoint.bin",
+                "sha256": "0" * 64,
+            }
+            manifest_path = root / "release.yaml"
+            manifest_path.write_text(
+                yaml.safe_dump(manifest),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                validate_release_manifest(manifest_path)
+
+    def test_release_experiment_configuration_hash_must_match(self) -> None:
+        manifest = load_yaml(
+            PROJECT_ROOT / "releases" / "release-template.yaml"
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "experiment.yaml").write_text(
+                "seed: 42\n",
+                encoding="utf-8",
+            )
+            experiment_manifest = {
+                "experiment_id": "EXPERIMENT_001",
+                "configuration": {"sha256": "f" * 64},
+            }
+            experiment_path = root / "experiment.json"
+            experiment_path.write_text(
+                json.dumps(experiment_manifest),
+                encoding="utf-8",
+            )
+            manifest["provenance"]["experiments"] = [
+                {
+                    "experiment_id": "EXPERIMENT_001",
+                    "manifest": {
+                        "path": "experiment.json",
+                        "sha256": sha256_file(experiment_path),
+                    },
+                    "configuration": {
+                        "path": "experiment.yaml",
+                        "sha256": sha256_file(root / "experiment.yaml"),
+                    },
+                    "dataset_configuration": None,
+                }
+            ]
+            release_path = root / "release.yaml"
+            release_path.write_text(
+                yaml.safe_dump(manifest),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "checksum does not match"):
+                validate_release_manifest(release_path)
+
     def test_release_gate_rejects_unresolved_license(self) -> None:
         manifest = {
             "licensing": {"unresolved_issues": ["asset-license"]},
@@ -110,6 +188,43 @@ class ProductRegistryTests(unittest.TestCase):
         }
         with self.assertRaises(ValueError):
             validate_release_approval_gate(manifest)
+
+    def test_release_gate_requires_complete_provenance(self) -> None:
+        approved = {
+            "licensing": {"asset_ids": ["dataset"], "unresolved_issues": []},
+            "technical_validation": {
+                "status": "approved",
+                "approval": {
+                    "status": "approved",
+                    "reviewer": "reviewer",
+                    "date": "2026-12-04",
+                    "evidence": ["report"],
+                },
+            },
+            "commercial_validation": {
+                "status": "approved",
+                "approval": {
+                    "status": "approved",
+                    "reviewer": "reviewer",
+                    "date": "2026-12-04",
+                    "evidence": ["review"],
+                },
+            },
+            "deployment": {
+                "compatible": True,
+                "approval": {
+                    "status": "approved",
+                    "reviewer": "reviewer",
+                    "date": "2026-12-04",
+                    "evidence": ["deployment-check"],
+                },
+            },
+            "artifacts": {"checkpoint": {"path": "model.pt", "sha256": "a" * 64}},
+            "provenance": {},
+            "evaluation": {"metrics": {"accuracy": 0.9}},
+        }
+        with self.assertRaisesRegex(ValueError, "experiment manifest"):
+            validate_release_approval_gate(approved)
 
     def test_inference_request_and_response_contract(self) -> None:
         payload = validate_inference_request({"inputs": [{"image": "base64"}]})

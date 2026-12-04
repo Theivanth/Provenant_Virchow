@@ -1,2 +1,9 @@
-# Generated lock versions will be added after the first supported environment is established.
+huggingface-hub==1.33.0
+kaggle==1.8.4
+mlflow==3.18.0
+numpy==2.4.5
+PyYAML==6.0.3
+fastapi==0.165.1
+uvicorn==0.54.0
+torch==2.15.0
 

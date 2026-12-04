@@ -9,16 +9,90 @@ assets:
     licence_name: Creative Commons Attribution 4.0 International
     licence_identifier: CC-BY-4.0
     licence_document: "https://creativecommons.org/licenses/by/4.0/"
-    commercial_use: unknown
-    modification: unknown
-    redistribution: unknown
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
     attribution: "Required; cite the dataset DOI 10.6084/m9.figshare.27073186.v8"
     evidence: []
     date_checked: "2026-12-04"
-    review_status: not_reviewed
-    notes: "Initial metadata only. Verify the exact data, weight, and derivative terms before commercial use."
-  - asset_id: model-yolov8n
-    asset_name: Ultralytics YOLOv8n
+    review_status: reviewed_no_issue_identified
+    notes: "Licence deed permits commercial use, modification, and redistribution with attribution."
+  - asset_id: dataset-gram-stain
+    asset_name: Gram-stain microorganism dataset
+    asset_category: dataset
+    source_url: "https://doi.org/10.6084/m9.figshare.26004610.v3"
+    owner: "Dataset authors"
+    version: "3"
+    licence_name: Creative Commons Attribution 4.0 International
+    licence_identifier: CC-BY-4.0
+    licence_document: "https://creativecommons.org/licenses/by/4.0/"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Required; cite DOI 10.6084/m9.figshare.26004610.v3"
+    evidence:
+      - "https://creativecommons.org/licenses/by/4.0/"
+      - "https://doi.org/10.6084/m9.figshare.26004610.v3"
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified
+    notes: "Licence deed permits commercial use, modification, and redistribution with attribution."
+  - asset_id: dataset-camelyon17
+    asset_name: CAMELYON17
+    asset_category: dataset
+    source_url: "https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON17/"
+    owner: "CAMELYON17 dataset owners"
+    version: "1"
+    licence_name: Creative Commons Zero v1.0 Universal
+    licence_identifier: CC0-1.0
+    licence_document: "https://creativecommons.org/publicdomain/zero/1.0/"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Not legally required, but attribution is good practice"
+    evidence:
+      - "https://creativecommons.org/publicdomain/zero/1.0/"
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified
+    notes: "CC0 applies to copyright; privacy, patient, and data-use obligations may still apply."
+  - asset_id: dataset-raabin-wbc
+    asset_name: Raabin-WBC
+    asset_category: dataset
+    source_url: "https://www.raabindata.com/free-data/"
+    owner: "Raabin-WBC project"
+    version: "1"
+    licence_name: unknown
+    licence_identifier: null
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Unknown; verify official terms"
+    evidence:
+      - "https://www.raabindata.com/free-data/"
+    date_checked: "2026-12-04"
+    review_status: manual_review_required
+    notes: "The repository configuration states that no dataset-specific licence is identified."
+  - asset_id: code-yolov8n
+    asset_name: Ultralytics YOLOv8n implementation
+    asset_category: code
+    source_url: "https://github.com/ultralytics/ultralytics"
+    owner: Ultralytics
+    version: "8.4.198"
+    licence_name: GNU Affero General Public License v3
+    licence_identifier: AGPL-3.0
+    licence_document: "https://github.com/ultralytics/ultralytics/blob/main/LICENSE"
+    commercial_use: restricted
+    modification: restricted
+    redistribution: restricted
+    attribution: "Preserve licence notices and provide corresponding source where required"
+    derivative_works: "AGPL requirements may apply to modifications and network services"
+    evidence:
+      - "https://github.com/ultralytics/ultralytics/blob/main/LICENSE"
+      - "https://opensource.org/license/agpl-3.0"
+    date_checked: "2026-12-04"
+    review_status: commercial_use_restricted
+    notes: "Commercial network-service use may require owner permission or an Ultralytics commercial licence."
+  - asset_id: weights-yolov8n
+    asset_name: YOLOv8n pretrained weights
     asset_category: pretrained-model
     source_url: "https://github.com/ultralytics/ultralytics"
     owner: Ultralytics
@@ -28,8 +102,249 @@ assets:
     commercial_use: unknown
     modification: unknown
     redistribution: unknown
-    attribution: "Not yet verified"
+    attribution: "Unknown"
+    evidence:
+      - "https://github.com/ultralytics/ultralytics"
+    date_checked: "2026-12-04"
+    review_status: manual_review_required
+    notes: "Separate pretrained-weight terms have not been verified."
+  - asset_id: model-uni
+    asset_name: UNI
+    asset_category: pretrained-model
+    source_url: "unknown"
+    owner: "Unknown"
+    version: "unpinned"
+    licence_name: unknown
+    licence_identifier: null
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Unknown"
     evidence: []
     date_checked: "2026-12-04"
-    review_status: not_reviewed
-    notes: "Code and pretrained weights require separate licence review."
+    review_status: manual_review_required
+    notes: "Pin an official revision and verify the weight-specific licence before use."
+  - asset_id: model-virchow2
+    asset_name: Virchow2
+    asset_category: pretrained-model
+    source_url: "unknown"
+    owner: "Unknown"
+    version: "unpinned"
+    licence_name: unknown
+    licence_identifier: null
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Unknown"
+    evidence: []
+    date_checked: "2026-12-04"
+    review_status: manual_review_required
+    notes: "Pin an official revision and verify the weight-specific licence before use."
+  - asset_id: model-conch
+    asset_name: CONCH
+    asset_category: pretrained-model
+    source_url: "unknown"
+    owner: "Unknown"
+    version: "unpinned"
+    licence_name: unknown
+    licence_identifier: null
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Unknown"
+    evidence: []
+    date_checked: "2026-12-04"
+    review_status: manual_review_required
+    notes: "Pin an official revision and verify implementation and weight terms separately."
+  - asset_id: model-phikon
+    asset_name: Phikon
+    asset_category: pretrained-model
+    source_url: "unknown"
+    owner: "Unknown"
+    version: "unpinned"
+    licence_name: unknown
+    licence_identifier: null
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Unknown"
+    evidence: []
+    date_checked: "2026-12-04"
+    review_status: manual_review_required
+    notes: "Pin an official revision and verify implementation and weight terms separately."
+  - asset_id: model-prov-gigapath
+    asset_name: Prov-GigaPath
+    asset_category: pretrained-model
+    source_url: "unknown"
+    owner: "Unknown"
+    version: "unpinned"
+    licence_name: unknown
+    licence_identifier: null
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Unknown"
+    evidence: []
+    date_checked: "2026-12-04"
+    review_status: manual_review_required
+    notes: "Pin an official revision and verify implementation and weight terms separately."
+  - asset_id: model-pathoduet
+    asset_name: PathoDuet
+    asset_category: pretrained-model
+    source_url: "unknown"
+    owner: "Unknown"
+    version: "unpinned"
+    licence_name: unknown
+    licence_identifier: null
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Unknown"
+    evidence: []
+    date_checked: "2026-12-04"
+    review_status: manual_review_required
+    notes: "Pin an official revision and verify implementation and weight terms separately."
+  - asset_id: model-clam
+    asset_name: CLAM
+    asset_category: code
+    source_url: "unknown"
+    owner: "Unknown"
+    version: "unpinned"
+    licence_name: unknown
+    licence_identifier: null
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Unknown"
+    evidence: []
+    date_checked: "2026-12-04"
+    review_status: manual_review_required
+    notes: "Pin an official implementation revision and verify its licence."
+  - asset_id: package-huggingface-hub
+    asset_name: huggingface-hub
+    asset_category: python-package
+    source_url: "https://github.com/huggingface/huggingface_hub"
+    owner: Hugging Face
+    version: "1.33.0"
+    licence_name: Apache License 2.0
+    licence_identifier: Apache-2.0
+    licence_document: "https://github.com/huggingface/huggingface_hub/blob/main/LICENSE"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve notices as required"
+    evidence: ["https://github.com/huggingface/huggingface_hub/blob/main/LICENSE"]
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified
+  - asset_id: package-kaggle
+    asset_name: kaggle
+    asset_category: python-package
+    source_url: "https://github.com/Kaggle/kaggle-api"
+    owner: Kaggle
+    version: "1.8.4"
+    licence_name: Apache License 2.0
+    licence_identifier: Apache-2.0
+    licence_document: "https://github.com/Kaggle/kaggle-api/blob/main/LICENSE"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve notices as required"
+    evidence: ["https://github.com/Kaggle/kaggle-api/blob/main/LICENSE"]
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified
+  - asset_id: package-mlflow
+    asset_name: MLflow
+    asset_category: python-package
+    source_url: "https://github.com/mlflow/mlflow"
+    owner: MLflow Authors
+    version: "3.18.0"
+    licence_name: Apache License 2.0
+    licence_identifier: Apache-2.0
+    licence_document: "https://github.com/mlflow/mlflow/blob/master/LICENSE"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve notices as required"
+    evidence: ["https://github.com/mlflow/mlflow/blob/master/LICENSE"]
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified
+  - asset_id: package-numpy
+    asset_name: NumPy
+    asset_category: python-package
+    source_url: "https://github.com/numpy/numpy"
+    owner: NumPy Developers
+    version: "2.4.5"
+    licence_name: BSD 3-Clause License
+    licence_identifier: BSD-3-Clause
+    licence_document: "https://github.com/numpy/numpy/blob/main/LICENSE.txt"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve copyright and licence notice"
+    evidence: ["https://github.com/numpy/numpy/blob/main/LICENSE.txt"]
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified
+  - asset_id: package-pyyaml
+    asset_name: PyYAML
+    asset_category: python-package
+    source_url: "https://github.com/yaml/pyyaml"
+    owner: PyYAML Developers
+    version: "6.0.3"
+    licence_name: MIT License
+    licence_identifier: MIT
+    licence_document: "https://github.com/yaml/pyyaml/blob/main/LICENSE"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve copyright and licence notice"
+    evidence: ["https://github.com/yaml/pyyaml/blob/main/LICENSE"]
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified
+  - asset_id: package-fastapi
+    asset_name: FastAPI
+    asset_category: python-package
+    source_url: "https://github.com/fastapi/fastapi"
+    owner: Sebastián Ramírez
+    version: "0.165.1"
+    licence_name: MIT License
+    licence_identifier: MIT
+    licence_document: "https://github.com/fastapi/fastapi/blob/master/LICENSE"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve copyright and licence notice"
+    evidence: ["https://github.com/fastapi/fastapi/blob/master/LICENSE"]
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified
+  - asset_id: package-uvicorn
+    asset_name: Uvicorn
+    asset_category: python-package
+    source_url: "https://github.com/Kludex/uvicorn"
+    owner: Uvicorn Authors
+    version: "0.54.0"
+    licence_name: BSD 3-Clause License
+    licence_identifier: BSD-3-Clause
+    licence_document: "https://github.com/Kludex/uvicorn/blob/master/LICENSE.md"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve copyright and licence notice"
+    evidence: ["https://github.com/Kludex/uvicorn/blob/master/LICENSE.md"]
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified
+  - asset_id: package-torch
+    asset_name: PyTorch
+    asset_category: python-package
+    source_url: "https://github.com/pytorch/pytorch"
+    owner: PyTorch Authors
+    version: "2.15.0"
+    licence_name: BSD 3-Clause License
+    licence_identifier: BSD-3-Clause
+    licence_document: "https://github.com/pytorch/pytorch/blob/main/LICENSE"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve copyright and licence notice"
+    evidence: ["https://github.com/pytorch/pytorch/blob/main/LICENSE"]
+    date_checked: "2026-12-04"
+    review_status: reviewed_no_issue_identified

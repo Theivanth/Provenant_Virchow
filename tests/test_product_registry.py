@@ -6,7 +6,10 @@ from provenant_virchow.deployment import (
     build_inference_response,
     validate_inference_request,
 )
-from provenant_virchow.licensing import validate_license_registry
+from provenant_virchow.licensing import (
+    validate_license_conflicts,
+    validate_license_registry,
+)
 from provenant_virchow.model_registry import (
     validate_model_registry_record,
     validate_production_promotion,
@@ -26,6 +29,25 @@ class ProductRegistryTests(unittest.TestCase):
             PROJECT_ROOT / "licensing" / "registry.yaml"
         )
         self.assertGreaterEqual(len(registry["assets"]), 1)
+
+    def test_license_conflicts_validate(self) -> None:
+        conflicts = validate_license_conflicts(
+            PROJECT_ROOT / "licensing" / "conflicts.yaml"
+        )
+        self.assertGreaterEqual(len(conflicts["conflicts"]), 1)
+
+    def test_registry_contains_frozen_datasets_and_models(self) -> None:
+        registry = validate_license_registry(
+            PROJECT_ROOT / "licensing" / "registry.yaml"
+        )
+        asset_ids = {asset["asset_id"] for asset in registry["assets"]}
+        for asset_id in (
+            "dataset-txl-pbc",
+            "dataset-gram-stain",
+            "dataset-camelyon17",
+            "dataset-raabin-wbc",
+        ):
+            self.assertIn(asset_id, asset_ids)
 
     def test_model_template_validates(self) -> None:
         record = validate_model_registry_record(

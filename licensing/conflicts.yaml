@@ -1,2 +1,78 @@
 registry_version: "1"
-conflicts: []
+conflicts:
+  - conflict_id: raabin-wbc-licensing
+    asset_id: dataset-raabin-wbc
+    asset_version: "1"
+    status: manual_review_required
+    affected_components:
+      - Raabin-WBC dataset
+      - Raabin-WBC training pipeline
+      - commercial redistribution
+    activities:
+      - research
+      - modification
+      - redistribution
+      - hosting
+      - commercial_use
+    issue: "Official dataset-specific licence or terms could not be identified from repository metadata."
+    decision_required: "Project owner must obtain and record the exact terms before commercial use."
+    evidence:
+      - "https://www.raabindata.com/free-data/"
+    date_checked: "2026-12-04"
+  - conflict_id: yolov8n-commercial-network-use
+    asset_id: code-yolov8n
+    asset_version: "8.4.198"
+    status: commercial_use_restricted
+    affected_components:
+      - YOLOv8n implementation
+      - network-hosted MaaS inference
+    activities:
+      - modification
+      - redistribution
+      - hosting
+      - commercial_use
+    issue: "The implementation is declared under AGPL-3.0, and downstream network-service obligations may apply."
+    decision_required: "Obtain legal review or a commercial licence if the implementation remains in the release."
+    evidence:
+      - "https://github.com/ultralytics/ultralytics/blob/main/LICENSE"
+      - "https://opensource.org/license/agpl-3.0"
+    date_checked: "2026-12-04"
+  - conflict_id: yolov8n-weights
+    asset_id: weights-yolov8n
+    asset_version: "8.4.198"
+    status: manual_review_required
+    affected_components:
+      - YOLOv8n checkpoint
+      - model redistribution
+      - commercial MaaS release
+    activities:
+      - hosting
+      - redistribution
+      - commercial_use
+    issue: "Pretrained weight terms are separate from the implementation licence and remain unverified."
+    decision_required: "Verify checkpoint-specific terms and record commercial permission."
+    evidence:
+      - "https://github.com/ultralytics/ultralytics"
+    date_checked: "2026-12-04"
+  - conflict_id: foundation-encoder-terms
+    asset_id: foundation-encoder-group
+    asset_version: "unpinned"
+    status: manual_review_required
+    affected_components:
+      - UNI
+      - Virchow2
+      - CONCH
+      - Phikon
+      - Prov-GigaPath
+      - PathoDuet
+      - final Virchow architecture
+    activities:
+      - pretrained-weight-use
+      - modification
+      - redistribution
+      - hosting
+      - commercial_use
+    issue: "Official implementation revisions and weight licences are not pinned or documented."
+    decision_required: "Record each official revision, implementation licence, weight licence, access agreement, and commercial terms."
+    evidence: []
+    date_checked: "2026-12-04"

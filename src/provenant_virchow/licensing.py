@@ -28,6 +28,7 @@ ASSET_REVIEW_STATUSES = {
     "resolved",
     "approved_for_intended_use",
 }
+CONFLICT_STATUSES = ASSET_REVIEW_STATUSES
 
 
 def validate_license_registry(path: str | Path) -> dict[str, Any]:
@@ -51,3 +52,38 @@ def validate_license_registry(path: str | Path) -> dict[str, Any]:
                 f"Invalid licence review status: {asset['review_status']}"
             )
     return registry
+
+
+def validate_license_conflicts(path: str | Path) -> dict[str, Any]:
+    conflicts = load_yaml(Path(path))
+    entries = conflicts.get("conflicts")
+    if not isinstance(entries, list):
+        raise ValueError("Licence conflicts must be a list.")
+    identifiers: set[str] = set()
+    for conflict in entries:
+        required = {
+            "conflict_id",
+            "asset_id",
+            "asset_version",
+            "status",
+            "affected_components",
+            "activities",
+            "issue",
+            "decision_required",
+            "evidence",
+            "date_checked",
+        }
+        missing = required - conflict.keys()
+        if missing:
+            raise ValueError(
+                f"Licence conflict missing fields: {sorted(missing)}"
+            )
+        conflict_id = conflict["conflict_id"]
+        if conflict_id in identifiers:
+            raise ValueError(f"Duplicate licence conflict ID: {conflict_id}")
+        identifiers.add(conflict_id)
+        if conflict["status"] not in CONFLICT_STATUSES:
+            raise ValueError(
+                f"Invalid licence conflict status: {conflict['status']}"
+            )
+    return conflicts

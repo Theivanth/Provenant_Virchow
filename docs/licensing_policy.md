@@ -30,3 +30,19 @@ licensing objects even when distributed together.
 
 A licence conflict does not block unrelated research. It remains visible and
 blocks commercial production approval until documented resolution.
+
+## Audit scope
+
+The registry is expected to cover:
+
+- frozen datasets;
+- pretrained encoders and weights;
+- model architectures and implementations;
+- Python runtime and build dependencies;
+- Kaggle and Hugging Face tooling;
+- API and container runtime dependencies;
+- external code and evaluation assets.
+
+Code and weights are registered separately. Unknown source revisions, missing
+licence documents, and unclear commercial terms remain visible and are not
+silently resolved.

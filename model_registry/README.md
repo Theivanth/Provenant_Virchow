@@ -15,6 +15,12 @@ must create a new model version and preserve the older record.
 Run `python scripts/validate_model_registry.py` to validate all indexed records
 and their index metadata.
 
+Candidate architecture selection is recorded separately under `candidates/`.
+Use `scripts/validate_candidate_selection.py` with a candidate YAML that links
+all five prescribed experiment directories. A candidate cannot be selected from
+a missing checkpoint, split, dataset revision, metric, report, clean Git state,
+or incomplete seed set.
+
 Every model record captures architecture/components, dataset revisions,
 experiment IDs, configuration hashes, seeds and splits, checkpoint hashes,
 pretrained dependencies, code commit, environment/dependency details, metrics,

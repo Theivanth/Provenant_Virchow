@@ -16,6 +16,10 @@ from provenant_virchow.deployment import (
     build_inference_response,
     validate_inference_request,
 )
+from provenant_virchow.evaluation.selection import (
+    validate_candidate_record_data,
+    validate_five_seed_evidence,
+)
 from provenant_virchow.licensing import (
     validate_license_conflicts,
     validate_license_dependency_coverage,

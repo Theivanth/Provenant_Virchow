@@ -13,7 +13,9 @@ assets:
     modification: permitted
     redistribution: permitted
     attribution: "Required; cite the dataset DOI 10.6084/m9.figshare.27073186.v8"
-    evidence: []
+    evidence:
+      - "https://creativecommons.org/licenses/by/4.0/"
+      - "https://doi.org/10.6084/m9.figshare.27073186.v8"
     date_checked: "2026-12-04"
     review_status: reviewed_no_issue_identified
     notes: "Licence deed permits commercial use, modification, and redistribution with attribution."
@@ -68,7 +70,7 @@ assets:
     attribution: "Unknown; verify official terms"
     evidence:
       - "https://www.raabindata.com/free-data/"
-    date_checked: "2026-12-04"
+    date_checked: "2026-12-06"
     review_status: manual_review_required
     notes: "The repository configuration states that no dataset-specific licence is identified."
   - asset_id: code-yolov8n
@@ -105,25 +107,31 @@ assets:
     attribution: "Unknown"
     evidence:
       - "https://github.com/ultralytics/ultralytics"
-    date_checked: "2026-12-04"
+    date_checked: "2026-12-06"
     review_status: manual_review_required
     notes: "Separate pretrained-weight terms have not been verified."
   - asset_id: model-uni
     asset_name: UNI
     asset_category: pretrained-model
-    source_url: "unknown"
-    owner: "Unknown"
-    version: "unpinned"
-    licence_name: unknown
-    licence_identifier: null
-    commercial_use: unknown
-    modification: unknown
-    redistribution: unknown
-    attribution: "Unknown"
-    evidence: []
-    date_checked: "2026-12-04"
-    review_status: manual_review_required
-    notes: "Pin an official revision and verify the weight-specific licence before use."
+    source_url: "https://huggingface.co/MahmoodLab/UNI"
+    owner: "MahmoodLab"
+    version: "b55a5ec6cade1a39edfe6534189a9b8ca7a022f0"
+    licence_name: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+    licence_identifier: CC-BY-NC-ND-4.0
+    licence_document: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    access_terms: "Hugging Face gated registration and agreement required"
+    commercial_use: prohibited
+    modification: prohibited
+    redistribution: prohibited
+    attribution: "Required; include the UNI model attribution"
+    derivative_works: "Commercial derivatives and monetized outputs are prohibited without prior approval"
+    evidence:
+      - "https://huggingface.co/api/models/MahmoodLab/UNI"
+      - "https://huggingface.co/MahmoodLab/UNI"
+      - "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    date_checked: "2026-12-06"
+    review_status: commercial_use_restricted
+    notes: "Commercial use, derivative use, and redistribution require prior approval."
   - asset_id: model-virchow2
     asset_name: Virchow2
     asset_category: pretrained-model
@@ -143,35 +151,46 @@ assets:
   - asset_id: model-conch
     asset_name: CONCH
     asset_category: pretrained-model
-    source_url: "unknown"
-    owner: "Unknown"
-    version: "unpinned"
-    licence_name: unknown
-    licence_identifier: null
-    commercial_use: unknown
-    modification: unknown
-    redistribution: unknown
-    attribution: "Unknown"
-    evidence: []
-    date_checked: "2026-12-04"
-    review_status: manual_review_required
-    notes: "Pin an official revision and verify implementation and weight terms separately."
+    source_url: "https://huggingface.co/MahmoodLab/CONCH"
+    owner: "MahmoodLab"
+    version: "f9ca9f877171a28ade80228fb195ac5d79003357"
+    licence_name: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+    licence_identifier: CC-BY-NC-ND-4.0
+    licence_document: "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    access_terms: "Hugging Face gated registration and agreement required"
+    commercial_use: prohibited
+    modification: prohibited
+    redistribution: prohibited
+    attribution: "Required; include the CONCH model attribution"
+    derivative_works: "Commercial derivatives and monetized outputs are prohibited without prior approval"
+    evidence:
+      - "https://huggingface.co/api/models/MahmoodLab/CONCH"
+      - "https://huggingface.co/MahmoodLab/CONCH"
+      - "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    date_checked: "2026-12-06"
+    review_status: commercial_use_restricted
+    notes: "Commercial use, derivative use, and redistribution require prior approval."
   - asset_id: model-phikon
     asset_name: Phikon
     asset_category: pretrained-model
-    source_url: "unknown"
-    owner: "Unknown"
-    version: "unpinned"
-    licence_name: unknown
-    licence_identifier: null
-    commercial_use: unknown
-    modification: unknown
-    redistribution: unknown
-    attribution: "Unknown"
-    evidence: []
-    date_checked: "2026-12-04"
-    review_status: manual_review_required
-    notes: "Pin an official revision and verify implementation and weight terms separately."
+    source_url: "https://huggingface.co/owkin/phikon"
+    owner: "Owkin"
+    version: "057cc0295895c2df3dd7681a89680da6015cbefe"
+    licence_name: Owkin non-commercial licence
+    licence_identifier: LicenseRef-Owkin-NonCommercial
+    licence_document: "https://github.com/owkin/HistoSSLscaling/blob/main/LICENSE.txt"
+    commercial_use: prohibited
+    modification: restricted
+    redistribution: restricted
+    attribution: "Required under the Owkin licence terms"
+    derivative_works: "Derivative and result terms require review"
+    evidence:
+      - "https://huggingface.co/api/models/owkin/phikon"
+      - "https://github.com/owkin/HistoSSLscaling"
+      - "https://raw.githubusercontent.com/owkin/HistoSSLscaling/main/LICENSE.txt"
+    date_checked: "2026-12-06"
+    review_status: commercial_use_restricted
+    notes: "Licence limits use to non-profit, non-commercial research; for-profit use requires a separate agreement."
   - asset_id: model-prov-gigapath
     asset_name: Prov-GigaPath
     asset_category: pretrained-model
@@ -207,19 +226,24 @@ assets:
   - asset_id: model-clam
     asset_name: CLAM
     asset_category: code
-    source_url: "unknown"
-    owner: "Unknown"
-    version: "unpinned"
-    licence_name: unknown
-    licence_identifier: null
-    commercial_use: unknown
-    modification: unknown
-    redistribution: unknown
-    attribution: "Unknown"
-    evidence: []
+    source_url: "https://github.com/mahmoodlab/CLAM"
+    owner: "MahmoodLab"
+    version: "53e2409d4a8189c682c173382964a85f114f923c"
+    licence_name: GNU General Public License v3
+    licence_identifier: GPL-3.0
+    licence_document: "https://raw.githubusercontent.com/mahmoodlab/CLAM/master/LICENSE.md"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve GPL licence notices and corresponding source obligations"
+    derivative_works: "GPL-3.0 copyleft obligations may apply"
+    evidence:
+      - "https://api.github.com/repos/mahmoodlab/CLAM"
+      - "https://api.github.com/repos/mahmoodlab/CLAM/commits/master"
+      - "https://raw.githubusercontent.com/mahmoodlab/CLAM/master/LICENSE.md"
     date_checked: "2026-12-04"
     review_status: manual_review_required
-    notes: "Pin an official implementation revision and verify its licence."
+    notes: "Commercial use is not necessarily prohibited, but GPL obligations require separate legal review."
   - asset_id: package-huggingface-hub
     asset_name: huggingface-hub
     asset_category: python-package
@@ -274,8 +298,8 @@ assets:
     source_url: "https://github.com/numpy/numpy"
     owner: NumPy Developers
     version: "2.4.5"
-    licence_name: BSD 3-Clause License
-    licence_identifier: BSD-3-Clause
+    licence_name: NumPy multi-license notice
+    licence_identifier: multiple
     licence_document: "https://github.com/numpy/numpy/blob/main/LICENSE.txt"
     commercial_use: permitted
     modification: permitted
@@ -338,8 +362,8 @@ assets:
     source_url: "https://github.com/pytorch/pytorch"
     owner: PyTorch Authors
     version: "2.15.0"
-    licence_name: BSD 3-Clause License
-    licence_identifier: BSD-3-Clause
+    licence_name: PyTorch bundled multi-license notice
+    licence_identifier: multiple
     licence_document: "https://github.com/pytorch/pytorch/blob/main/LICENSE"
     commercial_use: permitted
     modification: permitted
@@ -348,3 +372,69 @@ assets:
     evidence: ["https://github.com/pytorch/pytorch/blob/main/LICENSE"]
     date_checked: "2026-12-04"
     review_status: reviewed_no_issue_identified
+  - asset_id: package-pydantic
+    asset_name: Pydantic
+    asset_category: python-package
+    source_url: "https://github.com/pydantic/pydantic"
+    owner: Pydantic Authors
+    version: "2.14.4"
+    licence_name: MIT License
+    licence_identifier: MIT
+    licence_document: "https://github.com/pydantic/pydantic/blob/main/LICENSE"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve copyright and licence notice"
+    evidence: ["https://github.com/pydantic/pydantic/blob/main/LICENSE"]
+    date_checked: "2026-12-06"
+    review_status: reviewed_no_issue_identified
+  - asset_id: package-starlette
+    asset_name: Starlette
+    asset_category: python-package
+    source_url: "https://github.com/encode/starlette"
+    owner: Encode
+    version: "1.7.0"
+    licence_name: BSD 3-Clause License
+    licence_identifier: BSD-3-Clause
+    licence_document: "https://github.com/encode/starlette/blob/master/LICENSE.md"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Preserve copyright and licence notice"
+    evidence: ["https://github.com/encode/starlette/blob/master/LICENSE.md"]
+    date_checked: "2026-12-06"
+    review_status: reviewed_no_issue_identified
+  - asset_id: runtime-python
+    asset_name: CPython
+    asset_category: runtime
+    source_url: "https://github.com/python/cpython"
+    owner: Python Software Foundation
+    version: "3.12"
+    licence_name: Python Software Foundation License
+    licence_identifier: PSF-2.0
+    licence_document: "https://docs.python.org/3/license.html"
+    commercial_use: permitted
+    modification: permitted
+    redistribution: permitted
+    attribution: "Follow PSF licence and redistribution notices"
+    evidence: ["https://docs.python.org/3/license.html"]
+    date_checked: "2026-12-06"
+    review_status: reviewed_no_issue_identified
+  - asset_id: runtime-docker-python-slim
+    asset_name: python-slim Docker base image
+    asset_category: container-image
+    source_url: "https://hub.docker.com/_/python"
+    owner: Docker Official Images / Python
+    version: "3.12-slim"
+    licence_name: multiple; per-layer terms
+    licence_identifier: unknown
+    commercial_use: unknown
+    modification: unknown
+    redistribution: unknown
+    attribution: "Preserve base-image and embedded package notices"
+    evidence:
+      - "https://hub.docker.com/_/python"
+      - "https://www.debian.org/legal/licenses/"
+    date_checked: "2026-12-06"
+    review_status: manual_review_required
+    notes: "The image combines Python with OS packages whose licences require a final image SBOM and notice review."

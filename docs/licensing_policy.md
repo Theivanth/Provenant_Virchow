@@ -46,3 +46,14 @@ The registry is expected to cover:
 Code and weights are registered separately. Unknown source revisions, missing
 licence documents, and unclear commercial terms remain visible and are not
 silently resolved.
+
+## Audit commands
+
+Run `python scripts/audit_license_registry.py` to verify:
+
+- every locked direct dependency has a registry entry;
+- every asset has the required audit fields;
+- every conflict has the required decision fields;
+- unresolved conflicts are reported without blocking unrelated research.
+
+The audit must be rerun after dependency, dataset, weight, or model changes.

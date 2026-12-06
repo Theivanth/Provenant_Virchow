@@ -74,5 +74,66 @@ conflicts:
       - commercial_use
     issue: "Official implementation revisions and weight licences are not pinned or documented."
     decision_required: "Record each official revision, implementation licence, weight licence, access agreement, and commercial terms."
-    evidence: []
-    date_checked: "2026-12-04"
+    evidence:
+      - "https://huggingface.co/api/models/MahmoodLab/UNI"
+      - "https://huggingface.co/api/models/MahmoodLab/CONCH"
+      - "https://huggingface.co/api/models/owkin/phikon"
+      - "https://api.github.com/repos/mahmoodlab/CLAM/commits/master"
+    date_checked: "2026-12-06"
+  - conflict_id: uni-commercial-terms
+    asset_id: model-uni
+    asset_version: "b55a5ec6cade1a39edfe6534189a9b8ca7a022f0"
+    status: commercial_use_restricted
+    affected_components:
+      - UNI pretrained encoder
+      - final Virchow architecture
+      - commercial MaaS release
+    activities:
+      - pretrained-weight-use
+      - modification
+      - redistribution
+      - commercial_use
+    issue: "UNI is licensed CC-BY-NC-ND 4.0 and explicitly prohibits commercial use and redistribution without prior approval."
+    decision_required: "Obtain written commercial permission and record the exact approved scope before release."
+    evidence:
+      - "https://huggingface.co/api/models/MahmoodLab/UNI"
+      - "https://huggingface.co/MahmoodLab/UNI"
+    date_checked: "2026-12-06"
+  - conflict_id: conch-commercial-terms
+    asset_id: model-conch
+    asset_version: "f9ca9f877171a28ade80228fb195ac5d79003357"
+    status: commercial_use_restricted
+    affected_components:
+      - CONCH pretrained encoder
+      - final Virchow architecture
+      - commercial MaaS release
+    activities:
+      - pretrained-weight-use
+      - modification
+      - redistribution
+      - commercial_use
+    issue: "CONCH is licensed CC-BY-NC-ND 4.0 and prohibits commercial use and redistribution without prior approval."
+    decision_required: "Obtain written commercial permission and record the exact approved scope before release."
+    evidence:
+      - "https://huggingface.co/api/models/MahmoodLab/CONCH"
+      - "https://huggingface.co/MahmoodLab/CONCH"
+    date_checked: "2026-12-06"
+  - conflict_id: phikon-commercial-terms
+    asset_id: model-phikon
+    asset_version: "057cc0295895c2df3dd7681a89680da6015cbefe"
+    status: commercial_use_restricted
+    affected_components:
+      - Phikon pretrained encoder
+      - final Virchow architecture
+      - commercial MaaS release
+    activities:
+      - pretrained-weight-use
+      - modification
+      - redistribution
+      - commercial_use
+    issue: "Phikon is governed by an Owkin non-commercial licence limited to non-profit entities."
+    decision_required: "Negotiate and record a separate commercial agreement before release."
+    evidence:
+      - "https://huggingface.co/api/models/owkin/phikon"
+      - "https://raw.githubusercontent.com/owkin/HistoSSLscaling/main/LICENSE.txt"
+    date_checked: "2026-12-06"

@@ -18,6 +18,7 @@ from provenant_virchow.deployment import (
 )
 from provenant_virchow.licensing import (
     validate_license_conflicts,
+    validate_license_dependency_coverage,
     validate_license_registry,
 )
 from provenant_virchow.model_registry import (
@@ -50,6 +51,13 @@ class ProductRegistryTests(unittest.TestCase):
             PROJECT_ROOT / "licensing" / "conflicts.yaml"
         )
         self.assertGreaterEqual(len(conflicts["conflicts"]), 1)
+
+    def test_locked_dependencies_are_registered(self) -> None:
+        registry = validate_license_dependency_coverage(
+            PROJECT_ROOT / "licensing" / "registry.yaml",
+            PROJECT_ROOT / "requirements-lock.txt",
+        )
+        self.assertGreaterEqual(len(registry["assets"]), 1)
 
     def test_registry_contains_frozen_datasets_and_models(self) -> None:
         registry = validate_license_registry(

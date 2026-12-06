@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -87,3 +88,33 @@ def validate_license_conflicts(path: str | Path) -> dict[str, Any]:
                 f"Invalid licence conflict status: {conflict['status']}"
             )
     return conflicts
+
+
+def validate_license_dependency_coverage(
+    registry_path: str | Path,
+    lock_path: str | Path,
+) -> dict[str, Any]:
+    registry = validate_license_registry(registry_path)
+    lock_file = Path(lock_path)
+    if not lock_file.is_file():
+        raise FileNotFoundError(f"Dependency lock not found: {lock_file}")
+    assets = {asset["asset_id"]: asset for asset in registry["assets"]}
+    missing: list[str] = []
+    package_pattern = re.compile(r"^([A-Za-z0-9_.-]+)==[^=].*$")
+    for line in lock_file.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        match = package_pattern.match(line)
+        if not match:
+            continue
+        package_name = match.group(1).lower().replace("_", "-")
+        asset_id = f"package-{package_name}"
+        if asset_id not in assets:
+            missing.append(package_name)
+    if missing:
+        raise ValueError(
+            "Locked dependencies missing from licence registry: "
+            + ", ".join(sorted(missing))
+        )
+    return registry

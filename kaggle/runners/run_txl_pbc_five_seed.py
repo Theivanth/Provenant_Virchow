@@ -356,6 +356,10 @@ def run_seed(
             "commit": source_revision["commit"],
             "working_tree_dirty": source_revision["working_tree_dirty"],
             "runner_sha256": runner_sha256,
+            "submitted_runner_sha256": source_revision.get(
+                "submitted_runner_sha256",
+                runner_sha256,
+            ),
         },
         "environment": {
             "python": sys.version,
@@ -391,7 +395,13 @@ def main() -> None:
     if not source_revision:
         source_revision_path = Path(__file__).with_name("source_revision.json")
         source_revision = json.loads(source_revision_path.read_text(encoding="utf-8"))
-    runner_sha256 = sha256_file(Path(__file__))
+    runner_path = Path(__file__).resolve()
+    runner_sha256 = sha256_file(runner_path)
+    shutil.copy2(runner_path, OUTPUT_DIRECTORY / "runtime_runner.py")
+    (OUTPUT_DIRECTORY / "source_revision.json").write_text(
+        json.dumps(source_revision, indent=2),
+        encoding="utf-8",
+    )
 
     try:
         archive_path, archive_sha256 = download_dataset(
@@ -435,6 +445,15 @@ def main() -> None:
             "dataset_archive_sha256": archive_sha256,
             "model": "yolov8n",
             "seed_results": results,
+            "source_revision": {
+                "commit": source_revision["commit"],
+                "working_tree_dirty": source_revision["working_tree_dirty"],
+                "runner_sha256": runner_sha256,
+                "submitted_runner_sha256": source_revision.get(
+                    "submitted_runner_sha256",
+                    runner_sha256,
+                ),
+            },
             "annotation_audit": {
                 split: {
                     "duplicate_label_count": split_data["duplicate_label_count"],

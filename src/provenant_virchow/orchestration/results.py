@@ -5,6 +5,8 @@ import zipfile
 from pathlib import Path
 from typing import Iterable
 
+from provenant_virchow.reproducibility.manifest import validate_experiment_id
+
 
 REQUIRED_RESULT_FILES = ("reproducibility_manifest.json",)
 
@@ -14,6 +16,7 @@ def collect_result_archive(
     experiment_id: str,
     destination_root: str | Path,
 ) -> Path:
+    validate_experiment_id(experiment_id)
     archive = Path(archive_path)
     if not archive.is_file():
         raise FileNotFoundError(f"Kaggle result archive not found: {archive}")

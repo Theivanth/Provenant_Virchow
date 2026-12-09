@@ -35,8 +35,9 @@ dataset preparation
 ```
 
 An experimental checkpoint must never become a production release automatically.
-Production promotion requires an explicit release record and all applicable
-technical and commercial approval gates.
+Production promotion requires an explicit release record, technical validation,
+and deployment approval. Licensing and commercial-use findings are retained in
+the manual audit report and do not block promotion; this is not legal clearance.
 
 ## Scope protection
 

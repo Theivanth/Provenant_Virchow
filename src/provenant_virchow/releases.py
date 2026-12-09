@@ -217,21 +217,14 @@ def validate_release_manifest(path: str | Path) -> dict[str, Any]:
 
 
 def validate_release_approval_gate(manifest: dict[str, Any]) -> None:
-    unresolved = manifest["licensing"].get("unresolved_issues", [])
-    if unresolved:
-        raise ValueError(
-            "Commercial release blocked by unresolved licence issues: "
-            + ", ".join(str(issue) for issue in unresolved)
-        )
-    if not manifest["licensing"].get("asset_ids"):
-        raise ValueError("Release must identify all reviewed licensing assets.")
-
     if manifest["technical_validation"].get("status") != "approved":
         raise ValueError("Technical validation approval is required.")
     validate_technical_review(manifest["technical_validation"])
-    if manifest["commercial_validation"].get("status") != "approved":
-        raise ValueError("Commercial validation approval is required.")
-    validate_commercial_review(manifest["commercial_validation"])
+
+    commercial = manifest["commercial_validation"]
+    if commercial.get("status") != "approved":
+        raise ValueError("Non-licensing commercial validation approval is required.")
+    validate_commercial_review(commercial)
 
     deployment = manifest["deployment"]
     if not deployment.get("compatible"):

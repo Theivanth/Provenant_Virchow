@@ -22,12 +22,13 @@ States are represented in machine-readable model registry records.
 | research | candidate | Completed experiment and comparative evaluation |
 | candidate | validation | Explicit candidate selection and validation plan |
 | validation | approval_pending | Technical validation report |
-| approval_pending | approved | Technical, licence, and commercial approvals |
+| approval_pending | approved | Technical validation and deployment approvals |
 | approved | production | Release manifest and deployment approval |
 
-Approval records must identify the reviewer, date, evidence, and decision.
-A licensing restriction or unresolved commercial-use question prevents
-approval for intended commercial use.
+Required technical and deployment approval records must identify the reviewer,
+date, evidence, and decision. Licensing and commercial-use findings remain
+visible for manual follow-up but do not block promotion or establish legal
+permission.
 
 ## Model classes
 

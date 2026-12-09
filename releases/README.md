@@ -12,7 +12,9 @@ The manifest links the release to:
 - source commit and dependency lock;
 - pretrained model revisions and licensing asset IDs;
 - checkpoint/package hashes and evaluation results;
-- technical, commercial, and deployment approvals with reviewer, date, and evidence.
+- technical, non-licensing intended-use/regulatory, and deployment approvals
+  with reviewer, date, and evidence. Licensing findings remain in the manual
+  review report and do not block promotion.
 
 The template is intentionally unapproved. No release is present until the
 evidence exists. `register_release()` rejects duplicate release IDs, and

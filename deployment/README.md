@@ -2,7 +2,9 @@
 
 This area contains provider-neutral packaging and API foundations for serving
 approved Virchow releases. Deployment remains blocked unless the release passes
-its technical, licensing, commercial, and deployment approval gates.
+its technical validation, non-licensing intended-use and regulatory review, and
+deployment approval. Licence findings are tracked separately for manual review
+and do not block promotion.
 
 The API authenticates with a bearer token injected through `VIRCHOW_API_TOKEN`.
 It validates production release provenance and checkpoint hashes before a

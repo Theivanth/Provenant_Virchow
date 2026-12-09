@@ -13,9 +13,12 @@ Production promotion is rejected unless the model record has:
 
 - status `approved` or `production`;
 - technical validation approved;
-- licensing review approved;
-- commercial-use approval approved;
 - deployment approval approved.
+
+Licensing findings and commercial-use review records remain part of the audit
+trail, but pending or unresolved licensing items do not block model or release
+promotion. This is not a legal clearance or a statement that commercial use is
+permitted. Technical validation and deployment approval remain required.
 
 Release manifests must include immutable checkpoint hashes, code revision,
 dataset and split provenance, dependencies, licensing references, and approval
@@ -31,15 +34,22 @@ Technical validation is approved only when all checks are marked true:
 
 - reproducibility;
 - performance;
-- generalisation and robustness;
-- data/split integrity;
+- generalisation and robustness, supported by independent-domain evaluation
+  and predeclared stress tests with explicit acceptance limits where applicable;
+- data/split integrity, including split non-overlap and image-content duplicate
+  checks; use patient/group identifiers where available and document when they
+  are not;
 - inference performance;
 - deployment compatibility;
 - security and operational readiness;
 - documented limitations.
 
-Commercial validation is separately approved only when all checks are marked
-true:
+Inference-performance acceptance must name the target hardware, input size,
+batch/concurrency settings, and a measurable end-to-end p95 latency or minimum
+throughput limit. Component timings from model evaluation do not substitute for
+an end-to-end serving measurement.
+
+Commercial validation records all of these checks:
 
 - third-party licence review;
 - dataset commercial-use permissions;
@@ -50,9 +60,11 @@ true:
 - regulatory applicability review;
 - intended-use review.
 
-The checklist is an evidence-recording gate, not legal or regulatory advice.
-Research may continue while a check is pending or rejected; commercial release
-cannot proceed.
+Within commercial validation, regulatory applicability and intended-use checks
+remain approval criteria. Licensing, dataset/weight permissions, redistribution,
+attribution, and agreement checks remain visible for manual follow-up but do not
+block release promotion. This checklist is not legal or regulatory advice; use
+the licensing audit report to handle licence findings manually.
 
 Deployment approval is a separate decision and cannot be approved while the
 deployment is marked incompatible.

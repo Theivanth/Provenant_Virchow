@@ -95,6 +95,20 @@ def validate_license_dependency_coverage(
     lock_path: str | Path,
 ) -> dict[str, Any]:
     registry = validate_license_registry(registry_path)
+    missing = audit_license_dependency_coverage(registry_path, lock_path)
+    if missing:
+        raise ValueError(
+            "Locked dependencies missing from licence registry: "
+            + ", ".join(missing)
+        )
+    return registry
+
+
+def audit_license_dependency_coverage(
+    registry_path: str | Path,
+    lock_path: str | Path,
+) -> list[str]:
+    registry = validate_license_registry(registry_path)
     lock_file = Path(lock_path)
     if not lock_file.is_file():
         raise FileNotFoundError(f"Dependency lock not found: {lock_file}")
@@ -112,9 +126,4 @@ def validate_license_dependency_coverage(
         asset_id = f"package-{package_name}"
         if asset_id not in assets:
             missing.append(package_name)
-    if missing:
-        raise ValueError(
-            "Locked dependencies missing from licence registry: "
-            + ", ".join(sorted(missing))
-        )
-    return registry
+    return sorted(missing)

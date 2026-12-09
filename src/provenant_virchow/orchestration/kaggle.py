@@ -7,6 +7,8 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
+
 
 def package_kaggle_experiment(
     experiment_directory: str | Path,
@@ -40,6 +42,10 @@ def submit_kernel(
     directory = Path(kernel_directory)
     if not directory.is_dir():
         raise NotADirectoryError(f"Kaggle kernel directory not found: {directory}")
+    load_dotenv(
+        dotenv_path=Path(__file__).resolve().parents[3] / ".env",
+        override=False,
+    )
     token = os.environ.get("KAGGLE_API_TOKEN", "").strip()
     legacy = os.environ.get("KAGGLE_USERNAME", "").strip() and os.environ.get("KAGGLE_KEY", "").strip()
     if not token and not legacy:

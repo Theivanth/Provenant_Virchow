@@ -55,12 +55,16 @@ def generate_experiment_id(
     return f"{slug(dataset_id)}_{slug(model_id)}_SEED{seed}_{sequence:03d}"
 
 
+def validate_experiment_id(experiment_id: str) -> None:
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", experiment_id):
+        raise ValueError("Experiment ID contains unsupported characters.")
+
+
 def create_experiment_output_directory(
     experiments_root: str | Path,
     experiment_id: str,
 ) -> Path:
-    if not re.fullmatch(r"[A-Za-z0-9_-]+", experiment_id):
-        raise ValueError("Experiment ID contains unsupported characters.")
+    validate_experiment_id(experiment_id)
     destination = Path(experiments_root) / experiment_id
     destination.mkdir(parents=True, exist_ok=False)
     return destination

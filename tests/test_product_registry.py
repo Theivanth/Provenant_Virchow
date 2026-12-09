@@ -21,6 +21,7 @@ from provenant_virchow.evaluation.selection import (
     validate_five_seed_evidence,
 )
 from provenant_virchow.licensing import (
+    audit_license_dependency_coverage,
     validate_license_conflicts,
     validate_license_dependency_coverage,
     validate_license_registry,
@@ -62,6 +63,30 @@ class ProductRegistryTests(unittest.TestCase):
             PROJECT_ROOT / "requirements-lock.txt",
         )
         self.assertGreaterEqual(len(registry["assets"]), 1)
+
+    def test_dependency_audit_reports_missing_entries_without_raising(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            registry_path = root / "registry.yaml"
+            registry_path.write_text(
+                "assets:\n"
+                "  - asset_id: package-present\n"
+                "    asset_name: present\n"
+                "    asset_category: python-package\n"
+                "    source_url: https://example.invalid\n"
+                "    owner: example\n"
+                "    version: '1'\n"
+                "    licence_name: unknown\n"
+                "    commercial_use: unknown\n"
+                "    review_status: not_reviewed\n",
+                encoding="utf-8",
+            )
+            lock_path = root / "requirements-lock.txt"
+            lock_path.write_text("present==1\nmissing==2\n", encoding="utf-8")
+            self.assertEqual(
+                audit_license_dependency_coverage(registry_path, lock_path),
+                ["missing"],
+            )
 
     def test_registry_contains_frozen_datasets_and_models(self) -> None:
         registry = validate_license_registry(
@@ -119,6 +144,28 @@ class ProductRegistryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_production_promotion(record)
 
+    def test_production_promotion_does_not_require_licensing_approval(self) -> None:
+        record = {
+            "status": "approved",
+            "architecture": "example",
+            "datasets": [{"dataset_id": "dataset"}],
+            "training": {
+                "experiment_ids": ["experiment"],
+                "split_definitions": ["split"],
+            },
+            "checkpoints": [{"sha256": "a" * 64}],
+            "evaluation": {"metrics": {"accuracy": 0.9}},
+            "code_commit": "b" * 40,
+            "licensing": {"status": "manual_review_required"},
+            "approval": {
+                "technical_validation": self._approval("approved"),
+                "licensing_review": self._approval("pending"),
+                "commercial_use_approval": self._approval("pending"),
+                "deployment_approval": self._approval("approved"),
+            },
+        }
+        validate_production_promotion(record)
+
     def test_technical_review_requires_all_checks_and_reviewer_evidence(self) -> None:
         review = {
             "status": "approved",
@@ -136,6 +183,12 @@ class ProductRegistryTests(unittest.TestCase):
             "checks": {name: True for name in COMMERCIAL_CHECKS},
             "approval": self._approval("approved"),
         }
+        review["checks"]["third_party_licensing"] = False
+        review["checks"]["dataset_commercial_permissions"] = False
+        review["checks"]["pretrained_weight_permissions"] = False
+        review["checks"]["redistribution_hosting_rights"] = False
+        review["checks"]["attribution_obligations"] = False
+        review["checks"]["required_agreements"] = False
         validate_commercial_review(review)
         review["approval"]["evidence"] = []
         with self.assertRaisesRegex(ValueError, "evidence"):
@@ -219,19 +272,9 @@ class ProductRegistryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "checksum does not match"):
                 validate_release_manifest(release_path)
 
-    def test_release_gate_rejects_unresolved_license(self) -> None:
-        manifest = {
-            "licensing": {"unresolved_issues": ["asset-license"]},
-            "technical_validation": {"status": "approved"},
-            "commercial_validation": {"status": "approved"},
-            "deployment": {"compatible": True},
-        }
-        with self.assertRaises(ValueError):
-            validate_release_approval_gate(manifest)
-
     def test_release_gate_requires_complete_provenance(self) -> None:
         approved = {
-            "licensing": {"asset_ids": ["dataset"], "unresolved_issues": []},
+            "licensing": {"unresolved_issues": ["manual-review-needed"]},
             "technical_validation": {
                 "status": "approved",
                 "checks": {name: True for name in TECHNICAL_CHECKS},
@@ -244,14 +287,14 @@ class ProductRegistryTests(unittest.TestCase):
                 },
             },
             "commercial_validation": {
-                "status": "approved",
-                "checks": {name: True for name in COMMERCIAL_CHECKS},
+                "status": "pending",
+                "checks": {name: False for name in COMMERCIAL_CHECKS},
                 "approval": {
-                    "status": "approved",
-                    "reviewer": "reviewer",
-                    "date": "2026-12-04",
-                    "evidence": ["review"],
-                    "notes": "reviewed",
+                    "status": "pending",
+                    "reviewer": None,
+                    "date": None,
+                    "evidence": [],
+                    "notes": None,
                 },
             },
             "deployment": {

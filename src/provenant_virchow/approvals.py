@@ -25,6 +25,10 @@ COMMERCIAL_CHECKS = {
     "regulatory_applicability_review",
     "intended_use_review",
 }
+NON_LICENSING_COMMERCIAL_CHECKS = {
+    "regulatory_applicability_review",
+    "intended_use_review",
+}
 
 
 def validate_approval_record(
@@ -62,6 +66,7 @@ def _validate_review(
     review: Any,
     required_checks: set[str],
     description: str,
+    approval_checks: set[str] | None = None,
 ) -> None:
     if not isinstance(review, dict):
         raise ValueError(f"{description} review must be a mapping.")
@@ -77,8 +82,14 @@ def _validate_review(
     if any(not isinstance(value, bool) for value in checks.values()):
         raise ValueError(f"{description} review checks must be boolean.")
     validate_approval_record(review.get("approval"), status, description)
-    if status == "approved" and not all(checks.values()):
-        incomplete = sorted(key for key, value in checks.items() if not value)
+    if status == "approved" and not all(
+        checks[name] for name in (approval_checks or required_checks)
+    ):
+        incomplete = sorted(
+            name
+            for name in (approval_checks or required_checks)
+            if not checks[name]
+        )
         raise ValueError(
             f"{description} cannot be approved; checks incomplete: "
             + ", ".join(incomplete)
@@ -90,7 +101,12 @@ def validate_technical_review(review: Any) -> None:
 
 
 def validate_commercial_review(review: Any) -> None:
-    _validate_review(review, COMMERCIAL_CHECKS, "Commercial validation")
+    _validate_review(
+        review,
+        COMMERCIAL_CHECKS,
+        "Commercial validation",
+        approval_checks=NON_LICENSING_COMMERCIAL_CHECKS,
+    )
 
 
 def validate_deployment_approval(deployment: Any) -> None:

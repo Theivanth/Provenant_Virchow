@@ -223,9 +223,10 @@ def validate_production_promotion(record: dict[str, Any]) -> None:
     if record["status"] not in {"approved", "production"}:
         raise ValueError("Production promotion requires an approved model.")
     approval = record["approval"]
+    required_approvals = {"technical_validation", "deployment_approval"}
     rejected = [
         field
-        for field in APPROVAL_FIELDS
+        for field in required_approvals
         if not isinstance(approval.get(field), dict)
         or approval[field].get("status") != "approved"
     ]
@@ -233,8 +234,6 @@ def validate_production_promotion(record: dict[str, Any]) -> None:
         raise ValueError(
             "Production promotion missing approvals: " + ", ".join(rejected)
         )
-    if record.get("licensing", {}).get("status") != "approved_for_intended_use":
-        raise ValueError("Licence approval for intended use is required.")
     if not record.get("architecture"):
         raise ValueError("A selected model architecture is required.")
     if not record.get("datasets") or not record.get("training", {}).get("experiment_ids"):

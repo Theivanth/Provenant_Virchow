@@ -28,8 +28,11 @@ licensing objects even when distributed together.
 4. Set `manual_review_required` and add a decision note.
 5. Preserve official evidence or references.
 
-A licence conflict does not block unrelated research. It remains visible and
-blocks commercial production approval until documented resolution.
+A licence conflict does not block research, model promotion, or release
+promotion. Findings remain visible in `licensing/conflicts.yaml` and the
+manually actionable report at `licensing/manual_review.md`. Run
+`python scripts/audit_license_registry.py` to refresh that report. This workflow
+does not determine legal permission or imply that outstanding terms are resolved.
 
 ## Audit scope
 
@@ -54,6 +57,7 @@ Run `python scripts/audit_license_registry.py` to verify:
 - every locked direct dependency has a registry entry;
 - every asset has the required audit fields;
 - every conflict has the required decision fields;
-- unresolved conflicts are reported without blocking unrelated research.
+- unresolved conflicts are written to the manual review report and do not block
+  model or release promotion.
 
 The audit must be rerun after dependency, dataset, weight, or model changes.

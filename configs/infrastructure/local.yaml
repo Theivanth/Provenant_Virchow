@@ -1,0 +1,5 @@
+environment: local
+device_preference: [cuda, xpu, cpu]
+gpu_required: false
+orchestration: local
+

@@ -1,0 +1,17 @@
+dataset_id: gram-stain
+dataset_name: Gram-stain
+version: "1"
+task: microorganism-detection
+source: "Figshare"
+doi: "10.6084/m9.figshare.26004610.v3"
+license: "CC BY 4.0"
+classes:
+  - gram_negative_bacilli
+  - gram_negative_cocci
+  - gram_positive_bacilli
+  - gram_positive_cocci
+  - fungus
+split_manifest: null
+grouping: species
+preprocessing: {}
+

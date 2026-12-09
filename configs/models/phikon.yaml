@@ -1,0 +1,11 @@
+model_id: phikon
+model_name: Phikon
+role: pathology-foundation-encoder
+architecture: phikon
+source: null
+revision: null
+pretrained: true
+checkpoint: null
+feature_extraction: {}
+downstream: {}
+

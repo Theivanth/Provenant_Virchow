@@ -1,0 +1,73 @@
+model_id: virchow
+model_name: Virchow
+model_version: "0.0.0"
+release_identifier: null
+status: research
+architecture: null
+components: {}
+datasets:
+  - dataset_id: txl-pbc
+    version: "1"
+    source: "https://ndownloader.figshare.com/files/55458752"
+    revision: null
+    usage: "Declared experiment dataset; training dataset revision was not captured."
+training:
+  experiment_ids:
+    - TXL_PBC_YOLOV8N_SEED42_003
+  configurations:
+    - path: experiments/TXL_PBC_YOLOV8N_SEED42_003/config.yaml
+      sha256: 27f2991bb777a04bdef9426d08480a5281a2ef72c280e08917c2fe8996b700a1
+  hyperparameters: {}
+  seeds: [42]
+  split_definitions: []
+checkpoints: []
+pretrained_dependencies: []
+code_commit: 048a5f2557844d5a30f392adbe0b289790535c48
+environment:
+  manifest: experiments/TXL_PBC_YOLOV8N_SEED42_003/reproducibility_manifest.json
+  python: "3.14.7"
+  torch: "2.15.0+cpu"
+  working_tree_dirty_at_experiment: true
+evaluation:
+  metrics: {}
+  reports: []
+known_limitations:
+  - "No final Virchow architecture has been selected."
+  - "The experiment manifest has no dataset revision, split manifest, or checkpoint."
+  - "Evaluation metrics and validation reports were not captured for this record."
+  - "Only one experiment seed is represented; this is not a completed five-seed evaluation."
+intended_use: "Research tracking only; not validated or approved for deployment or commercial use."
+licensing:
+  status: manual_review_required
+  evidence:
+    - licensing/conflicts.yaml
+approval:
+  technical_validation:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+  licensing_review:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+  commercial_use_approval:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+  deployment_approval:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+deployment:
+  compatible: false
+  hardware_requirements: {}
+created_at: "2026-12-04"
+release_at: null

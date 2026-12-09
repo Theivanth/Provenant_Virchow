@@ -1,0 +1,11 @@
+dataset_id: camelyon17
+dataset_name: CAMELYON17
+version: "1"
+task: binary-classification
+source: "https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON17/"
+license: "CC0 1.0"
+classes: [normal, tumor]
+split_manifest: null
+grouping: patient
+preprocessing: {}
+

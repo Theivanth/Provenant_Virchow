@@ -1,0 +1,11 @@
+model_id: virchow
+model_version: null
+release_id: null
+checkpoint: null
+device: null
+endpoint_prefix: /v1
+health_path: /health
+readiness_path: /ready
+release_manifest_environment_variable: VIRCHOW_RELEASE_MANIFEST
+runtime_factory_environment_variable: VIRCHOW_RUNTIME_FACTORY
+api_token_environment_variable: VIRCHOW_API_TOKEN

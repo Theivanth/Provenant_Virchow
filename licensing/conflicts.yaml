@@ -1,0 +1,139 @@
+registry_version: "1"
+conflicts:
+  - conflict_id: raabin-wbc-licensing
+    asset_id: dataset-raabin-wbc
+    asset_version: "1"
+    status: manual_review_required
+    affected_components:
+      - Raabin-WBC dataset
+      - Raabin-WBC training pipeline
+      - commercial redistribution
+    activities:
+      - research
+      - modification
+      - redistribution
+      - hosting
+      - commercial_use
+    issue: "Official dataset-specific licence or terms could not be identified from repository metadata."
+    decision_required: "Project owner must obtain and record the exact terms before commercial use."
+    evidence:
+      - "https://www.raabindata.com/free-data/"
+    date_checked: "2026-12-04"
+  - conflict_id: yolov8n-commercial-network-use
+    asset_id: code-yolov8n
+    asset_version: "8.4.198"
+    status: commercial_use_restricted
+    affected_components:
+      - YOLOv8n implementation
+      - network-hosted MaaS inference
+    activities:
+      - modification
+      - redistribution
+      - hosting
+      - commercial_use
+    issue: "The implementation is declared under AGPL-3.0, and downstream network-service obligations may apply."
+    decision_required: "Obtain legal review or a commercial licence if the implementation remains in the release."
+    evidence:
+      - "https://github.com/ultralytics/ultralytics/blob/main/LICENSE"
+      - "https://opensource.org/license/agpl-3.0"
+    date_checked: "2026-12-04"
+  - conflict_id: yolov8n-weights
+    asset_id: weights-yolov8n
+    asset_version: "8.4.198"
+    status: manual_review_required
+    affected_components:
+      - YOLOv8n checkpoint
+      - model redistribution
+      - commercial MaaS release
+    activities:
+      - hosting
+      - redistribution
+      - commercial_use
+    issue: "Pretrained weight terms are separate from the implementation licence and remain unverified."
+    decision_required: "Verify checkpoint-specific terms and record commercial permission."
+    evidence:
+      - "https://github.com/ultralytics/ultralytics"
+    date_checked: "2026-12-04"
+  - conflict_id: foundation-encoder-terms
+    asset_id: foundation-encoder-group
+    asset_version: "unpinned"
+    status: manual_review_required
+    affected_components:
+      - UNI
+      - Virchow2
+      - CONCH
+      - Phikon
+      - Prov-GigaPath
+      - PathoDuet
+      - final Virchow architecture
+    activities:
+      - pretrained-weight-use
+      - modification
+      - redistribution
+      - hosting
+      - commercial_use
+    issue: "Official implementation revisions and weight licences are not pinned or documented."
+    decision_required: "Record each official revision, implementation licence, weight licence, access agreement, and commercial terms."
+    evidence:
+      - "https://huggingface.co/api/models/MahmoodLab/UNI"
+      - "https://huggingface.co/api/models/MahmoodLab/CONCH"
+      - "https://huggingface.co/api/models/owkin/phikon"
+      - "https://api.github.com/repos/mahmoodlab/CLAM/commits/master"
+    date_checked: "2026-12-06"
+  - conflict_id: uni-commercial-terms
+    asset_id: model-uni
+    asset_version: "b55a5ec6cade1a39edfe6534189a9b8ca7a022f0"
+    status: commercial_use_restricted
+    affected_components:
+      - UNI pretrained encoder
+      - final Virchow architecture
+      - commercial MaaS release
+    activities:
+      - pretrained-weight-use
+      - modification
+      - redistribution
+      - commercial_use
+    issue: "UNI is licensed CC-BY-NC-ND 4.0 and explicitly prohibits commercial use and redistribution without prior approval."
+    decision_required: "Obtain written commercial permission and record the exact approved scope before release."
+    evidence:
+      - "https://huggingface.co/api/models/MahmoodLab/UNI"
+      - "https://huggingface.co/MahmoodLab/UNI"
+    date_checked: "2026-12-06"
+  - conflict_id: conch-commercial-terms
+    asset_id: model-conch
+    asset_version: "f9ca9f877171a28ade80228fb195ac5d79003357"
+    status: commercial_use_restricted
+    affected_components:
+      - CONCH pretrained encoder
+      - final Virchow architecture
+      - commercial MaaS release
+    activities:
+      - pretrained-weight-use
+      - modification
+      - redistribution
+      - commercial_use
+    issue: "CONCH is licensed CC-BY-NC-ND 4.0 and prohibits commercial use and redistribution without prior approval."
+    decision_required: "Obtain written commercial permission and record the exact approved scope before release."
+    evidence:
+      - "https://huggingface.co/api/models/MahmoodLab/CONCH"
+      - "https://huggingface.co/MahmoodLab/CONCH"
+    date_checked: "2026-12-06"
+  - conflict_id: phikon-commercial-terms
+    asset_id: model-phikon
+    asset_version: "057cc0295895c2df3dd7681a89680da6015cbefe"
+    status: commercial_use_restricted
+    affected_components:
+      - Phikon pretrained encoder
+      - final Virchow architecture
+      - commercial MaaS release
+    activities:
+      - pretrained-weight-use
+      - modification
+      - redistribution
+      - commercial_use
+    issue: "Phikon is governed by an Owkin non-commercial licence limited to non-profit entities."
+    decision_required: "Negotiate and record a separate commercial agreement before release."
+    evidence:
+      - "https://huggingface.co/api/models/owkin/phikon"
+      - "https://raw.githubusercontent.com/owkin/HistoSSLscaling/main/LICENSE.txt"
+    date_checked: "2026-12-06"

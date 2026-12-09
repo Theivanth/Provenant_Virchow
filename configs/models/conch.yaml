@@ -1,0 +1,11 @@
+model_id: conch
+model_name: CONCH
+role: vision-language-pathology-model
+architecture: conch
+source: null
+revision: null
+pretrained: true
+checkpoint: null
+feature_extraction: {}
+downstream: {}
+

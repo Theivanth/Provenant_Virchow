@@ -1,0 +1,56 @@
+model_id: virchow
+model_name: Virchow
+model_version: "0.0.0"
+release_identifier: null
+status: research
+architecture: null
+components: {}
+datasets: []
+training:
+  experiment_ids: []
+  configurations: []
+  hyperparameters: {}
+  seeds: [42, 123, 2026, 7, 21]
+  split_definitions: []
+checkpoints: []
+pretrained_dependencies: []
+code_commit: null
+environment: {}
+evaluation:
+  metrics: {}
+  reports: []
+known_limitations: []
+intended_use: "Research use; not approved for commercial deployment"
+licensing:
+  status: not_reviewed
+  evidence: []
+approval:
+  technical_validation:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+  licensing_review:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+  commercial_use_approval:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+  deployment_approval:
+    status: pending
+    reviewer: null
+    date: null
+    evidence: []
+    notes: null
+deployment:
+  compatible: false
+  hardware_requirements: {}
+created_at: null
+release_at: null

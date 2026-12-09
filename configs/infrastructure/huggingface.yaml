@@ -1,0 +1,5 @@
+environment: huggingface
+verify_upload: true
+dataset_repository_type: dataset
+model_repository_type: model
+

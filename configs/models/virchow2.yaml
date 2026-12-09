@@ -1,0 +1,11 @@
+model_id: virchow2
+model_name: Virchow2
+role: pathology-foundation-encoder
+architecture: virchow2
+source: null
+revision: null
+pretrained: true
+checkpoint: null
+feature_extraction: {}
+downstream: {}
+

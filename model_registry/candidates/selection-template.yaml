@@ -1,0 +1,18 @@
+candidate_id: virchow-candidate-template
+model_id: virchow
+model_version: "0.0.0"
+status: candidate
+architecture: null
+components: {}
+experiment_directories:
+  - experiments/TXL_PBC_YOLOV8N_SEED42_001
+  - experiments/TXL_PBC_YOLOV8N_SEED123_001
+  - experiments/TXL_PBC_YOLOV8N_SEED2026_001
+  - experiments/TXL_PBC_YOLOV8N_SEED7_001
+  - experiments/TXL_PBC_YOLOV8N_SEED21_001
+metrics: {}
+reports: []
+selection_rationale: null
+known_limitations: []
+licensing_status: not_reviewed
+created_at: null
